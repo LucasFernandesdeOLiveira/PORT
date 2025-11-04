@@ -1,0 +1,330 @@
+/* VARIÁVEIS CSS (cores fáceis de mudar) */
+:root {
+    --bg-dark: #1e1e1e;       /* Fundo Escuro */
+    --text-dark: #f0f0f0;     /* Texto Claro */
+    --primary-color: #00bcd4; /* Cor de Destaque (Ciano/Aqua) */
+    --accent-color: #ff9800;  /* Cor Secundária/Acento (Laranja) */
+    --card-bg-dark: #2a2a2a;
+    
+    --bg-light: #ffffff;      /* Fundo Claro */
+    --text-light: #333333;    /* Texto Escuro */
+    --card-bg-light: #f5f5f5;
+}
+
+/* Base e Tipografia */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    transition: background-color 0.4s, color 0.4s;
+}
+
+/* Configurações do Modo Escuro (Padrão) */
+.dark-mode {
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+}
+.dark-mode .header {
+    background-color: var(--bg-dark);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+.dark-mode .project-card, .dark-mode .contact form {
+    background-color: var(--card-bg-dark);
+}
+.dark-mode input, .dark-mode textarea {
+    background-color: var(--card-bg-dark);
+    color: var(--text-dark);
+    border: 1px solid #444;
+}
+
+/* Configurações do Modo Claro */
+.light-mode {
+    background-color: var(--bg-light);
+    color: var(--text-light);
+}
+.light-mode .header {
+    background-color: var(--bg-light);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+.light-mode .project-card, .light-mode .contact form {
+    background-color: var(--card-bg-light);
+}
+.light-mode input, .light-mode textarea {
+    background-color: var(--card-bg-light);
+    color: var(--text-light);
+    border: 1px solid #ccc;
+}
+
+/* Seções Comuns */
+.section {
+    padding: 80px 5%;
+    min-height: 100vh;
+}
+.section h2 {
+    text-align: center;
+    margin-bottom: 50px;
+    font-size: 2.5rem;
+    color: var(--primary-color);
+}
+
+/* 1. CABEÇALHO (Header) */
+.header {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    z-index: 1000;
+}
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-decoration: none;
+}
+.nav a {
+    font-size: 1rem;
+    color: inherit;
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: 30px;
+    transition: color 0.3s;
+}
+.nav a:hover, .nav a.active {
+    color: var(--primary-color);
+}
+#mode-toggle {
+    background: none;
+    border: none;
+    color: inherit;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+#mode-toggle:hover {
+    color: var(--accent-color);
+}
+
+/* 2. SEÇÃO HOME/HERO */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding-top: 100px;
+}
+.hero-content {
+    max-width: 600px;
+    animation: fadeIn 1s ease-out;
+}
+.hero-content h1 {
+    font-size: 3.5rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+.hero-content .role {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+.typing {
+    font-weight: 700;
+    color: var(--accent-color);
+}
+.hero-image img {
+    max-width: 350px;
+    border-radius: 50%;
+    border: 5px solid var(--primary-color);
+    transition: transform 0.3s;
+}
+.hero-image img:hover {
+    transform: scale(1.05);
+}
+
+/* Botões */
+.btn {
+    display: inline-block;
+    padding: 10px 25px;
+    border-radius: 5px;
+    font-weight: 600;
+    text-decoration: none;
+    margin-top: 20px;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+.primary-btn {
+    background-color: var(--primary-color);
+    color: var(--bg-dark);
+}
+.primary-btn:hover {
+    background-color: var(--accent-color);
+}
+.social-links a {
+    color: inherit;
+    font-size: 1.5rem;
+    margin-right: 15px;
+    transition: color 0.3s;
+}
+.social-links a:hover {
+    color: var(--primary-color);
+}
+
+/* 3. SEÇÃO HABILIDADES (Skills) */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+.skill-item p {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+.bar-container {
+    height: 10px;
+    background-color: var(--card-bg-dark); /* Fundo da barra */
+    border-radius: 5px;
+    overflow: hidden;
+}
+.light-mode .bar-container {
+    background-color: var(--card-bg-light);
+}
+.bar {
+    height: 100%;
+    background-color: var(--primary-color);
+    width: 0; /* Inicialmente 0, será animado pelo JS */
+    transition: width 1s ease-out;
+}
+
+/* 4. SEÇÃO PROJETOS */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+.project-card {
+    position: relative;
+    height: 300px;
+    border-radius: 10px;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    /* Exemplo de imagem de fundo para o card 1 - Substitua pelas suas */
+    background-image: url('project1-thumb.jpg'); 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+}
+/* Estilize cada card com uma imagem diferente se desejar */
+/* .projects-grid .project-card:nth-child(2) { background-image: url('project2-thumb.jpg'); } */
+
+.project-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8); /* Fundo escuro semi-transparente */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    opacity: 0; /* Escondido por padrão */
+    transition: opacity 0.4s;
+    text-align: center;
+}
+.project-card:hover .project-overlay {
+    opacity: 1; /* Aparece ao passar o mouse */
+}
+.project-overlay h3 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+.project-overlay p {
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+.small-btn {
+    padding: 8px 15px;
+    font-size: 0.9rem;
+    margin: 5px;
+}
+.outline-btn {
+    background: none;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+}
+.outline-btn:hover {
+    background-color: var(--primary-color);
+    color: var(--bg-dark);
+}
+
+/* 5. SEÇÃO CONTATO */
+.contact form {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 30px;
+    border-radius: 10px;
+}
+.contact input, .contact textarea {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+.contact textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+.message-feedback {
+    margin-top: 15px;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* RODAPÉ */
+.footer {
+    padding: 20px 5%;
+    text-align: center;
+    align-items: center;
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.light-mode .footer {
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Responsividade (Para Celulares e Tablets) */
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        min-height: auto;
+    }
+    .hero-content {
+        margin-bottom: 40px;
+    }
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    .hero-content .role {
+        font-size: 1.5rem;
+    }
+    .hero-image img {
+        max-width: 250px;
+    }
+    .header {
+        padding: 15px 5%;
+    }
+    .nav {
+        display: none; /* Esconde a navegação padrão no mobile */
+    }
+}
